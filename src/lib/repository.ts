@@ -5,11 +5,28 @@ import type { OrderRecord, PaymentMethod, Product, StoreDatabase, StoreSettings 
 
 export function getStoreFilePath(customPath?: string): string {
   if (customPath) return customPath;
-  return process.env.STORE_DATA_PATH || path.join(process.cwd(), 'data', 'store.json');
+  if (process.env.STORE_DATA_PATH) return process.env.STORE_DATA_PATH;
+  if (process.env.NETLIFY) return '/tmp/atelier-store.json';
+  return path.join(process.cwd(), 'data', 'store.json');
 }
 
-function isNetlifyRuntime(): boolean {
-  return Boolean(process.env.NETLIFY || process.env.NETLIFY_BLOBS_CONTEXT);
+function isNetlifyBlobsAvailable(): boolean {
+  return Boolean(process.env.NETLIFY_BLOBS_CONTEXT);
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Operation timed out after ${ms}ms`)), ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
 }
 
 async function getNetlifyBlobStore() {
@@ -20,8 +37,12 @@ async function getNetlifyBlobStore() {
 export function readStore(customPath?: string): StoreDatabase {
   const filePath = getStoreFilePath(customPath);
   if (!fs.existsSync(filePath)) {
-    fs.mkdirSync(path.dirname(filePath), { recursive: true });
-    fs.writeFileSync(filePath, JSON.stringify(DEFAULT_STORE_DATA, null, 2), 'utf-8');
+    try {
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      fs.writeFileSync(filePath, JSON.stringify(DEFAULT_STORE_DATA, null, 2), 'utf-8');
+    } catch {
+      return structuredClone(DEFAULT_STORE_DATA);
+    }
     return structuredClone(DEFAULT_STORE_DATA);
   }
   const raw = fs.readFileSync(filePath, 'utf-8');
@@ -35,26 +56,33 @@ export function writeStore(data: StoreDatabase, customPath?: string): void {
 }
 
 export async function readStoreAsync(customPath?: string): Promise<StoreDatabase> {
-  if (!customPath && isNetlifyRuntime()) {
+  if (!customPath && isNetlifyBlobsAvailable()) {
     try {
       const store = await getNetlifyBlobStore();
-      const data = (await store.get('store.json', { type: 'json' })) as StoreDatabase | null;
+      const data = (await withTimeout(
+        store.get('store.json', { type: 'json' }),
+        2500
+      )) as StoreDatabase | null;
       if (data) return data;
       const seeded = structuredClone(DEFAULT_STORE_DATA);
-      await store.setJSON('store.json', seeded);
+      await withTimeout(store.setJSON('store.json', seeded), 2500);
       return seeded;
-    } catch {
-      return structuredClone(DEFAULT_STORE_DATA);
+    } catch (err) {
+      console.error('Netlify Blobs read fallback:', err);
     }
   }
   return readStore(customPath);
 }
 
 export async function writeStoreAsync(data: StoreDatabase, customPath?: string): Promise<void> {
-  if (!customPath && isNetlifyRuntime()) {
-    const store = await getNetlifyBlobStore();
-    await store.setJSON('store.json', data);
-    return;
+  if (!customPath && isNetlifyBlobsAvailable()) {
+    try {
+      const store = await getNetlifyBlobStore();
+      await withTimeout(store.setJSON('store.json', data), 3000);
+      return;
+    } catch (err) {
+      console.error('Netlify Blobs write fallback:', err);
+    }
   }
   writeStore(data, customPath);
 }
