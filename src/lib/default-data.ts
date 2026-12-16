@@ -1,7 +1,7 @@
 import type { StoreDatabase } from '@/types/store';
 
 export const DEFAULT_INVOICE_TEMPLATE = `====================================
-INVOICE ORDER — ATELIER BUKU
+INVOICE ORDER — ATELIER STUDIO
 ====================================
 No. Invoice : {{invoice_no}}
 Tanggal     : {{tanggal}}
@@ -30,16 +30,16 @@ Terima kasih! Silakan kirim pesan ini ke Admin untuk konfirmasi antrean pengerja
 export const DEFAULT_STORE_DATA: StoreDatabase = {
   settings: {
     storeName: 'Atelier Halaman',
-    tagline: 'Kurasi Desain Bertema Buku & Editorial',
+    tagline: 'Cardbook & Visual Design Store',
     bannerDescription:
-      'Setiap karya dirancang layaknya sampul buku klasik—hangat, berkarakter, dan siap dicetak maupun dipublikasikan secara digital.',
+      'Katalog layanan desain grafis, cardbook, dan layout kreatif dengan nuansa buku catatan. Pilih layanan, isi format order, dan kirim referensi Anda dengan mudah.',
     bannerImage: '',
     invoiceTemplate: DEFAULT_INVOICE_TEMPLATE,
     driveScriptUrl: '',
     driveMainFolderName: 'Orderan Atelier Halaman',
     socialLinks: [
       { id: 'soc-1', platform: 'Instagram', label: '@atelierhalaman', url: 'https://instagram.com' },
-      { id: 'soc-2', platform: 'Behance', label: 'Portfolio Kurasi', url: 'https://behance.net' },
+      { id: 'soc-2', platform: 'Behance', label: 'Portfolio', url: 'https://behance.net' },
       { id: 'soc-3', platform: 'TikTok', label: '@atelierhalaman.studio', url: 'https://tiktok.com' },
     ],
     chatChannels: [
@@ -64,127 +64,118 @@ export const DEFAULT_STORE_DATA: StoreDatabase = {
       portfolioUrl: 'https://behance.net',
       portfolioLabel: 'Lihat Kumpulan Portofolio',
       coverImage:
-        'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80',
     },
   },
   products: [
     {
-      id: 'prod-cover-klasik',
-      category: 'Cover Design',
-      name: 'Desain Sampul Buku Klasik',
-      price: 175000,
+      id: 'prod-cardbook-profile',
+      category: 'Cardbook',
+      name: 'Custom Cardbook / Profile Card',
+      price: 150000,
       images: [
-        'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
       ],
       description:
-        'Desain sampul depan, punggung (spine), dan belakang siap cetak (CMYK 300 DPI) plus versi e-book. Cocok untuk novel, antologi puisi, maupun jurnal indie.',
+        'Desain kartu profil karakter, UID card, atau bio card estetik bergaya scrapbook/cardbook lengkap dengan elemen dekorasi dan tipografi custom.',
       requiresReferencePhotos: true,
-      referencePhotoHint: 'Unggah moodboard, sketsa kasar, atau foto referensi gaya sampul yang diinginkan.',
+      referencePhotoHint: 'Unggah foto karakter/avatar dan moodboard warna yang diinginkan.',
       formatFields: [
         {
-          id: 'fld-judul',
-          label: 'Judul Buku & Subjudul',
+          id: 'fld-nama-kartu',
+          label: 'Nama / Nickname di Kartu',
           type: 'text',
-          placeholder: 'Contoh: Senja di Beranda — Kumpulan Cerita Pendek',
+          placeholder: 'Contoh: Koii / Merce',
           required: true,
         },
         {
-          id: 'fld-penulis',
-          label: 'Nama Penulis / Penerbit',
-          type: 'text',
-          placeholder: 'Nama yang ingin dicantumkan di sampul',
-          required: true,
-        },
-        {
-          id: 'fld-nuansa',
-          label: 'Nuansa Warna & Gaya',
-          type: 'select',
-          options: ['Hangat / Vintage Kertas', 'Minimalis Modern', 'Gelap / Misteri', 'Botanical / Ilustratif'],
-          required: true,
-        },
-        {
-          id: 'fld-blurb',
-          label: 'Sinopsis / Blurb Sampul Belakang',
+          id: 'fld-detail-teks',
+          label: 'Teks / Info Tambahan (UID, Bio, Quote)',
           type: 'textarea',
-          placeholder: 'Tulis ringkasan singkat untuk bagian belakang buku (opsional)',
-          required: false,
+          placeholder: 'Tulis semua teks yang ingin dicantumkan di cardbook',
+          required: true,
+        },
+        {
+          id: 'fld-tema',
+          label: 'Nuansa Tema',
+          type: 'select',
+          options: ['Pastel Scrapbook', 'Grid Notebook', 'Dark Editorial', 'Playful Sticker'],
+          required: true,
         },
       ],
       createdAt: '2026-12-01T00:00:00.000Z',
     },
     {
-      id: 'prod-layout-editorial',
-      category: 'Editorial Layout',
-      name: 'Tata Letak & Tipografi Isi Buku',
-      price: 250000,
+      id: 'prod-concept-board',
+      category: 'Concept Board',
+      name: 'Scrapbook Layout & Concept Board',
+      price: 200000,
       images: [
-        'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=900&q=80',
         'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=80',
       ],
       description:
-        'Penataan margin, header bab, nomor halaman, dan pemilihan font yang nyaman dibaca hingga 200 halaman (export PDF Print-Ready + EPUB).',
+        'Desain layout presentasi, portfolio board, atau moodboard multi-panel dengan elemen kertas sobek, stiker, dan catatan visual.',
       requiresReferencePhotos: true,
-      referencePhotoHint: 'Unggah contoh halaman atau referensi layout yang disukai (jika ada).',
+      referencePhotoHint: 'Unggah aset gambar atau referensi gaya board yang disukai.',
       formatFields: [
         {
           id: 'fld-ukuran',
-          label: 'Ukuran Kertas Buku',
+          label: 'Rasio / Ukuran Canvas',
           type: 'select',
-          options: ['A5 (14.8 x 21 cm)', '14 x 20 cm (Standar Novel)', 'B5 (17.6 x 25 cm)', 'Custom'],
+          options: ['16:9 Landscape', '4:5 Portrait (IG)', 'A4 Print-Ready', 'Custom'],
           required: true,
         },
         {
-          id: 'fld-halaman',
-          label: 'Perkiraan Jumlah Halaman',
-          type: 'text',
-          placeholder: 'Contoh: ±160 halaman',
+          id: 'fld-konten',
+          label: 'Poin / Teks Utama yang Dimasukkan',
+          type: 'textarea',
+          placeholder: 'Tuliskan judul, subjudul, dan poin-poin isi',
           required: true,
         },
       ],
       createdAt: '2026-12-02T00:00:00.000Z',
     },
     {
-      id: 'prod-ilustrasi-bab',
-      category: 'Book Illustration',
-      name: 'Ilustrasi Pembuka Bab (Set 5 Vignette)',
-      price: 120000,
+      id: 'prod-character-sheet',
+      category: 'Character Sheet',
+      name: 'Character Profile & Info Sheet',
+      price: 175000,
       images: [
-        'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
       ],
       description:
-        'Lima ilustrasi garis halus (line-art / tinta) bertema objek atau suasana cerita untuk mempercantik setiap awal bab.',
+        'Penataan halaman profil OC/karakter lengkap dengan palet warna, biodata, dan panel detail.',
       requiresReferencePhotos: true,
-      referencePhotoHint: 'Unggah foto objek atau referensi gaya gambar.',
+      referencePhotoHint: 'Unggah gambar karakter (PNG transparan lebih baik) dan referensi layout.',
       formatFields: [
         {
-          id: 'fld-objek',
-          label: 'Daftar 5 Objek / Adegan Ilustrasi',
+          id: 'fld-char-name',
+          label: 'Nama Karakter & Biodata Singkat',
           type: 'textarea',
-          placeholder: 'Contoh: 1. Secangkir kopi, 2. Lampu meja, 3. Jendela hujan...',
+          placeholder: 'Nama, tinggi, umur, sifat, atau detail lain',
           required: true,
         },
       ],
       createdAt: '2026-12-03T00:00:00.000Z',
     },
     {
-      id: 'prod-konsultasi-katalog',
-      category: 'Branding & Kit',
-      name: 'Paket Kit Promosi Rilis Buku (Tanpa Foto)',
+      id: 'prod-kit-promo',
+      category: 'Social Kit',
+      name: 'Paket Template Feed & Story (Tanpa Foto)',
       price: 95000,
       images: [],
       description:
-        'Template feed Instagram, story hitung mundur rilis, dan kartu penanda buku (bookmark) siap cetak. Contoh produk tanpa foto (tampil placeholder estetik).',
+        'Set template konten media sosial siap pakai sesuai palet warna brand/komisi Anda. (Contoh produk tanpa foto dengan placeholder cardbook).',
       requiresReferencePhotos: true,
-      referencePhotoHint: 'Unggah foto cover buku Anda agar warna kit promosi selaras.',
+      referencePhotoHint: 'Unggah logo atau referensi warna brand Anda.',
       formatFields: [
         {
           id: 'fld-teks-promo',
-          label: 'Teks Utama / Tagline Promosi',
+          label: 'Teks Utama / Tagline',
           type: 'text',
-          placeholder: 'Contoh: Pre-Order Dibuka 20 Desember!',
+          placeholder: 'Contoh: Open Commission!',
           required: true,
         },
       ],

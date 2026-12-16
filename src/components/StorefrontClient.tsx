@@ -65,7 +65,7 @@ export function StorefrontClient({
         {/* HERO / BANNER STORE */}
         <section
           ref={heroRef}
-          className="relative overflow-hidden border-b border-rule bg-parchment/70"
+          className="relative overflow-hidden border-b border-rule bg-parchment/75"
         >
           <motion.div
             style={{ y: bannerY, opacity: bannerOpacity }}
@@ -131,7 +131,7 @@ export function StorefrontClient({
               </motion.div>
             </div>
 
-            {/* Editorial Book Visual Card (Editable via Admin bannerImage) */}
+            {/* Cardbook / Notebook Visual Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96, rotate: -1 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -139,8 +139,13 @@ export function StorefrontClient({
               className="lg:col-span-5"
             >
               <div className="relative mx-auto max-w-sm">
+                {/* Washi tape top accent */}
+                <div
+                  className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 -rotate-2 z-20 rounded-sm shadow-xs"
+                  aria-hidden="true"
+                />
                 <div className="absolute -inset-3 rounded-2xl bg-brass/15 rotate-2 border border-brass/30" />
-                <div className="relative rounded-2xl overflow-hidden bg-paper border border-rule shadow-xl aspect-[4/5] flex flex-col justify-between p-7">
+                <div className="relative rounded-2xl overflow-hidden notebook-card-grid border border-rule shadow-xl aspect-[4/5] flex flex-col justify-between p-7">
                   {settings.bannerImage ? (
                     <img
                       src={settings.bannerImage}
@@ -149,23 +154,33 @@ export function StorefrontClient({
                     />
                   ) : (
                     <>
-                      <div className="absolute inset-y-0 left-0 w-4 bg-oxblood" />
-                      <div className="pl-4 flex justify-between items-center text-xs uppercase tracking-[0.2em] text-stone">
-                        <span>Katalog Desain</span>
+                      {/* Binder rings */}
+                      <div className="absolute inset-y-6 left-2.5 flex flex-col justify-between z-10" aria-hidden="true">
+                        {[0, 1, 2, 3, 4].map((ring) => (
+                          <span
+                            key={ring}
+                            className="w-3 h-3 rounded-full bg-parchment border border-stone/40 shadow-inner"
+                          />
+                        ))}
+                      </div>
+                      <div className="absolute inset-y-0 left-8 w-px bg-oxblood/25" aria-hidden="true" />
+
+                      <div className="pl-7 flex justify-between items-center text-xs uppercase tracking-[0.2em] text-stone">
+                        <span>Cardbook</span>
                         <span>Edisi 2026</span>
                       </div>
-                      <div className="pl-4 my-auto space-y-3">
+                      <div className="pl-7 my-auto space-y-3">
                         <div className="w-12 h-0.5 bg-brass" />
                         <p className="font-serif text-3xl font-bold text-ink leading-tight">
                           {settings.storeName}
                         </p>
                         <p className="text-sm text-stone leading-relaxed">
-                          Pilih layanan, isi format desain, unggah referensi ke Drive, dan terima invoice otomatis.
+                          Pilih layanan, isi format order, unggah referensi ke Drive, dan terima invoice otomatis.
                         </p>
                       </div>
-                      <div className="pl-4 pt-4 border-t border-rule flex items-center justify-between text-xs text-stone">
-                        <span>{products.length} Layanan Tersedia</span>
-                        <span className="font-serif italic text-oxblood">Siap Dipesan</span>
+                      <div className="pl-7 pt-4 border-t border-rule flex items-center justify-between text-xs text-stone">
+                        <span>{products.length} Item Pricelist</span>
+                        <span className="font-serif italic text-oxblood">Open Order</span>
                       </div>
                     </>
                   )}
@@ -186,10 +201,10 @@ export function StorefrontClient({
           >
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-oxblood font-semibold mb-2">
-                Daftar Harga &amp; Katalog
+                Daftar Harga &amp; Layanan
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold text-ink">
-                Pricelist Kurasi
+                Pricelist
               </h2>
             </div>
 
@@ -240,7 +255,7 @@ export function StorefrontClient({
             })}
           </motion.div>
 
-          {/* Product Grid */}
+          {/* Cardbook-style Product Grid */}
           {filteredProducts.length === 0 ? (
             <div className="p-12 text-center rounded-2xl bg-parchment/50 border border-rule">
               <p className="font-serif text-2xl text-ink mb-2">Belum ada item yang cocok</p>
@@ -257,7 +272,7 @@ export function StorefrontClient({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3) }}
-                  className="group rounded-2xl bg-white border border-rule overflow-hidden flex flex-col hover:shadow-lg hover:border-brass/60 transition-all duration-300"
+                  className="group relative rounded-2xl notebook-card-grid border border-rule overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 hover:border-brass/70 transition-all duration-300"
                 >
                   <Link href={`/product/${product.id}`} className="block relative aspect-[4/3] overflow-hidden bg-parchment">
                     {product.images.length > 0 ? (
@@ -282,7 +297,7 @@ export function StorefrontClient({
 
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] uppercase tracking-[0.16em] font-semibold text-oxblood">
+                      <span className="px-2.5 py-0.5 rounded-md bg-parchment border border-rule text-[11px] uppercase tracking-[0.14em] font-semibold text-oxblood">
                         {product.category}
                       </span>
                       <span className="font-serif text-lg font-bold text-ink">
@@ -303,7 +318,7 @@ export function StorefrontClient({
                     <div className="flex items-center gap-2.5 pt-4 border-t border-rule/80">
                       <Link
                         href={`/product/${product.id}`}
-                        className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-full border border-rule text-sm font-medium text-ink hover:bg-parchment transition-colors min-h-[42px]"
+                        className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-full border border-rule bg-white text-sm font-medium text-ink hover:bg-parchment transition-colors min-h-[42px]"
                       >
                         Detail &amp; Galeri
                       </Link>
