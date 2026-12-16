@@ -162,5 +162,6 @@ export async function POST(req: NextRequest) {
   };
 
   await appendOrderAsync(order);
-  return NextResponse.json({ ok: true, order });
+  const buyerOrder = { ...order, driveFolderUrl: undefined };
+  return NextResponse.json({ ok: true, order: buyerOrder });
 }

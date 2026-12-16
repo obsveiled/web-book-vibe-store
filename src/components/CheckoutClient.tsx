@@ -685,23 +685,10 @@ export function CheckoutClient({
                   </div>
                 </div>
 
-                {createdOrder.driveFolderUrl ? (
-                  <a
-                    href={createdOrder.driveFolderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-700 text-white text-xs font-medium hover:bg-emerald-800 transition-colors shrink-0"
-                  >
-                    <FolderCheck className="w-4 h-4" />
-                    <span>Buka Folder Drive Invoice</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-emerald-200 text-xs text-emerald-800">
-                    <FolderCheck className="w-3.5 h-3.5" />
-                    <span>Bukti &amp; Foto tersimpan (Mode Preview Lokal)</span>
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-xs font-medium text-emerald-800 shrink-0">
+                  <FolderCheck className="w-3.5 h-3.5" />
+                  <span>Bukti &amp; Referensi Terkirim ke Seller</span>
+                </span>
               </div>
 
               {/* Invoice Box Siap Copy */}
