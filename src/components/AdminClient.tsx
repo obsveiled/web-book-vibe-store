@@ -36,11 +36,41 @@ interface AdminClientProps {
 type AdminTab = 'products' | 'payments' | 'invoice' | 'store' | 'orders';
 
 async function fileToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
+  const rawUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
     reader.onerror = reject;
     reader.readAsDataURL(file);
+  });
+
+  if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') {
+    return rawUrl;
+  }
+
+  return new Promise<string>((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 1400;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        const scale = Math.min(maxDim / width, maxDim / height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(rawUrl);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+      const compressed = canvas.toDataURL('image/webp', 0.82);
+      resolve(compressed.length < rawUrl.length ? compressed : rawUrl);
+    };
+    img.onerror = () => resolve(rawUrl);
+    img.src = rawUrl;
   });
 }
 
@@ -184,15 +214,24 @@ export function AdminClient({
   };
 
   const saveSettings = async () => {
-    const res = await fetch('/api/settings', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'x-admin-password': password },
-      body: JSON.stringify(settings),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as { settings: StoreSettings };
-      setSettings(data.settings);
-      showToast('Pengaturan toko berhasil disimpan!');
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-password': password },
+        body: JSON.stringify(settings),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { settings: StoreSettings };
+        setSettings(data.settings);
+        showToast('Pengaturan toko berhasil disimpan!');
+      } else {
+        const errText = await res.text().catch(() => '');
+        showToast(`Gagal menyimpan (${res.status}). Coba perkecil ukuran foto atau cek koneksi.`);
+        console.error('saveSettings failed:', res.status, errText);
+      }
+    } catch (err) {
+      showToast('Gagal menyimpan pengaturan. Cek koneksi atau ukuran file.');
+      console.error('saveSettings error:', err);
     }
   };
 
@@ -1017,6 +1056,19 @@ export function AdminClient({
                     </button>
                   )}
                 </div>
+                {settings.bannerImage && (
+                  <div className="mt-2 flex items-center gap-3 p-2.5 rounded-xl bg-parchment/60 border border-rule">
+                    <img
+                      src={settings.bannerImage}
+                      alt="Preview banner kanan"
+                      className="w-16 h-20 object-cover rounded-lg border border-rule"
+                    />
+                    <div className="text-xs text-stone">
+                      <p className="font-medium text-ink">Preview Banner Kanan siap disimpan</p>
+                      <p>Jangan lupa klik tombol <strong>Simpan Pengaturan Toko</strong> di bawah.</p>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
