@@ -58,6 +58,14 @@ export const DEFAULT_STORE_DATA: StoreDatabase = {
         prefillInvoice: true,
       },
     ],
+    contactPage: {
+      title: 'ATELIER HALAMAN',
+      bio: 'Selamat datang di ruang kontak & portofolio kami. Semua karya desain dibuat secara custom sesuai brief Anda. Mohon siapkan referensi warna, ukuran, dan materi teks sebelum melakukan pemesanan agar proses pengerjaan berjalan lancar.',
+      portfolioUrl: 'https://behance.net',
+      portfolioLabel: 'Lihat Kumpulan Portofolio',
+      coverImage:
+        'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1000&q=80',
+    },
   },
   products: [
     {

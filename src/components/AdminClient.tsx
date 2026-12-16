@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { formatIDR } from '@/lib/domain';
 import type {
-  ChatAdminChannel,
   ChatAppType,
   OrderRecord,
   PaymentMethod,
@@ -55,17 +54,23 @@ export function AdminClient({
   const [authError, setAuthError] = useState('');
 
   const [tab, setTab] = useState<AdminTab>('products');
-  const [settings, setSettings] = useState<StoreSettings>(initialSettings);
+  const [settings, setSettings] = useState<StoreSettings>(() => ({
+    ...initialSettings,
+    contactPage: initialSettings.contactPage || {
+      title: initialSettings.storeName,
+      bio: initialSettings.bannerDescription,
+      portfolioUrl: '',
+      portfolioLabel: 'Lihat Portofolio',
+      coverImage: '',
+    },
+  }));
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [payments, setPayments] = useState<PaymentMethod[]>(initialPayments);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [toast, setToast] = useState('');
 
-  // Product editor state
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [newImageUrl, setNewImageUrl] = useState('');
-
-  // Payment editor state
   const [editingPayment, setEditingPayment] = useState<PaymentMethod | null>(null);
 
   const showToast = (msg: string) => {
@@ -86,7 +91,6 @@ export function AdminClient({
       return;
     }
     setAuthed(true);
-    // Load orders
     const ordRes = await fetch('/api/orders', {
       headers: { 'x-admin-password': password },
     });
@@ -96,7 +100,6 @@ export function AdminClient({
     }
   };
 
-  // --- PRODUCTS CRUD ---
   const startNewProduct = () => {
     setEditingProduct({
       id: '',
@@ -148,7 +151,6 @@ export function AdminClient({
     }
   };
 
-  // --- PAYMENTS CRUD ---
   const startNewPayment = () => {
     setEditingPayment({ id: '', title: '', description: '', image: '' });
   };
@@ -181,7 +183,6 @@ export function AdminClient({
     }
   };
 
-  // --- SETTINGS SAVE ---
   const saveSettings = async () => {
     const res = await fetch('/api/settings', {
       method: 'PUT',
@@ -195,6 +196,20 @@ export function AdminClient({
     }
   };
 
+  const updateContactPage = (patch: Partial<NonNullable<StoreSettings['contactPage']>>) => {
+    setSettings({
+      ...settings,
+      contactPage: {
+        title: settings.contactPage?.title || settings.storeName,
+        bio: settings.contactPage?.bio || '',
+        portfolioUrl: settings.contactPage?.portfolioUrl || '',
+        portfolioLabel: settings.contactPage?.portfolioLabel || 'Lihat Portofolio',
+        coverImage: settings.contactPage?.coverImage || '',
+        ...patch,
+      },
+    });
+  };
+
   if (!authed) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 bg-parchment/60">
@@ -205,7 +220,7 @@ export function AdminClient({
             </div>
             <h1 className="font-serif text-3xl font-bold text-ink">Admin Dashboard</h1>
             <p className="text-sm text-stone">
-              Kelola pricelist, format order, payment, wording invoice, dan Google Drive.
+              Kelola pricelist, format order, payment, kontak/portofolio, wording invoice, dan Google Drive.
             </p>
           </div>
 
@@ -275,13 +290,12 @@ export function AdminClient({
           )}
         </div>
 
-        {/* Tabs */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-2">
           {[
             { id: 'products', label: 'Pricelist & Format', icon: BookOpen },
             { id: 'payments', label: 'Payment Methods', icon: CreditCard },
             { id: 'invoice', label: 'Invoice & Chat Admin', icon: MessageSquare },
-            { id: 'store', label: 'Store, Sosmed & Drive', icon: FolderCog },
+            { id: 'store', label: 'Banner, Kontak & Drive', icon: FolderCog },
             { id: 'orders', label: `Riwayat Order (${orders.length})`, icon: ReceiptText },
           ].map((t) => {
             const Icon = t.icon;
@@ -306,7 +320,7 @@ export function AdminClient({
       </header>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-        {/* TAB 1: PRODUCTS & FORMAT BUILDER */}
+        {/* TAB 1: PRODUCTS */}
         {tab === 'products' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -342,7 +356,6 @@ export function AdminClient({
                       onChange={(e) =>
                         setEditingProduct({ ...editingProduct, category: e.target.value })
                       }
-                      placeholder="Contoh: Cover Design"
                       className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
                     />
                   </div>
@@ -357,7 +370,6 @@ export function AdminClient({
                       onChange={(e) =>
                         setEditingProduct({ ...editingProduct, name: e.target.value })
                       }
-                      placeholder="Contoh: Desain Sampul Novel"
                       className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
                     />
                   </div>
@@ -390,7 +402,6 @@ export function AdminClient({
                   />
                 </div>
 
-                {/* Multi-Photo Manager */}
                 <div className="space-y-2">
                   <label className="block text-xs font-medium text-stone">
                     Foto Produk (Opsional, bisa banyak untuk carousel)
@@ -460,7 +471,6 @@ export function AdminClient({
                   )}
                 </div>
 
-                {/* Format Pembelian Builder */}
                 <div className="p-4 rounded-xl bg-parchment/60 border border-rule space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-ink">
@@ -566,7 +576,6 @@ export function AdminClient({
                           })
                         }
                         className="sm:col-span-1 text-stone hover:text-oxblood flex justify-center"
-                        aria-label="Hapus field"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -635,7 +644,6 @@ export function AdminClient({
                       type="button"
                       onClick={() => deleteProduct(p.id)}
                       className="p-2 text-stone hover:text-oxblood"
-                      aria-label={`Hapus ${p.name}`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -646,7 +654,7 @@ export function AdminClient({
           </div>
         )}
 
-        {/* TAB 2: PAYMENT METHODS */}
+        {/* TAB 2: PAYMENTS */}
         {tab === 'payments' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -680,7 +688,6 @@ export function AdminClient({
                     onChange={(e) =>
                       setEditingPayment({ ...editingPayment, title: e.target.value })
                     }
-                    placeholder="Contoh: QRIS / Bank BCA / GoPay"
                     className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
                   />
                 </div>
@@ -778,17 +785,13 @@ export function AdminClient({
           </div>
         )}
 
-        {/* TAB 3: INVOICE WORDING & CHAT ADMIN */}
+        {/* TAB 3: INVOICE & CHAT ADMIN */}
         {tab === 'invoice' && (
           <div className="space-y-8">
             <div className="p-6 rounded-2xl bg-white border border-rule space-y-4">
               <h2 className="font-serif text-3xl font-bold text-ink">
                 Template Wording Invoice
               </h2>
-              <p className="text-sm text-stone">
-                Atur format teks invoice yang otomatis dibuat setelah buyer konfirmasi pembayaran. Klik variabel di bawah untuk menyisipkan otomatis:
-              </p>
-
               <div className="flex flex-wrap gap-1.5">
                 {[
                   '{{invoice_no}}',
@@ -817,7 +820,6 @@ export function AdminClient({
                   </button>
                 ))}
               </div>
-
               <textarea
                 rows={12}
                 value={settings.invoiceTemplate}
@@ -826,7 +828,6 @@ export function AdminClient({
               />
             </div>
 
-            {/* Chat Admin Channels */}
             <div className="p-6 rounded-2xl bg-white border border-rule space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -834,7 +835,7 @@ export function AdminClient({
                     Pengarahan Chat Admin
                   </h2>
                   <p className="text-xs text-stone">
-                    Atur aplikasi apa saja yang muncul setelah invoice dibuat.
+                    Muncul di halaman Kontak &amp; setelah Checkout selesai.
                   </p>
                 </div>
                 <button
@@ -889,7 +890,6 @@ export function AdminClient({
                         next[idx] = { ...ch, label: e.target.value };
                         setSettings({ ...settings, chatChannels: next });
                       }}
-                      placeholder="Label tombol"
                       className="sm:col-span-3 px-3 py-2 rounded-lg border border-rule bg-white text-xs"
                     />
                     <input
@@ -900,7 +900,6 @@ export function AdminClient({
                         next[idx] = { ...ch, target: e.target.value };
                         setSettings({ ...settings, chatChannels: next });
                       }}
-                      placeholder="No WA / @username / URL"
                       className="sm:col-span-4 px-3 py-2 rounded-lg border border-rule bg-white text-xs"
                     />
                     <label className="sm:col-span-2 flex items-center gap-1.5 text-xs">
@@ -945,7 +944,7 @@ export function AdminClient({
           </div>
         )}
 
-        {/* TAB 4: STORE, SOSMED & GOOGLE DRIVE */}
+        {/* TAB 4: BANNER, KONTAK & PORTOFOLIO, SOSMED, DRIVE */}
         {tab === 'store' && (
           <div className="space-y-8">
             <div className="p-6 rounded-2xl bg-white border border-rule space-y-4">
@@ -979,6 +978,122 @@ export function AdminClient({
                   className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
                 />
               </div>
+
+              {/* Editable Right-Side Banner Image */}
+              <div className="space-y-2 pt-2">
+                <label className="block text-xs font-medium text-stone">
+                  Foto / Poster Kartu Banner Kanan (Kosongkan untuk pakai sampul teks bawaan)
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <input
+                    type="url"
+                    value={settings.bannerImage || ''}
+                    onChange={(e) => setSettings({ ...settings, bannerImage: e.target.value })}
+                    placeholder="Paste URL foto banner kanan..."
+                    className="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
+                  />
+                  <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-parchment border border-rule text-xs font-medium cursor-pointer hover:bg-rule/40">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Upload Foto</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const url = await fileToDataUrl(file);
+                        setSettings({ ...settings, bannerImage: url });
+                      }}
+                    />
+                  </label>
+                  {settings.bannerImage && (
+                    <button
+                      type="button"
+                      onClick={() => setSettings({ ...settings, bannerImage: '' })}
+                      className="px-3 py-2 rounded-xl border border-rule text-xs text-stone hover:text-oxblood"
+                    >
+                      Reset Default
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Halaman Kontak Order & Portofolio */}
+            <div className="p-6 rounded-2xl bg-white border border-rule space-y-4">
+              <h2 className="font-serif text-2xl font-bold text-ink">
+                Halaman Kontak Order &amp; Portofolio (/contact)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-stone mb-1">Judul Halaman Kontak</label>
+                  <input
+                    type="text"
+                    value={settings.contactPage?.title || ''}
+                    onChange={(e) => updateContactPage({ title: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-stone mb-1">Label Tombol Portofolio</label>
+                  <input
+                    type="text"
+                    value={settings.contactPage?.portfolioLabel || ''}
+                    onChange={(e) => updateContactPage({ portfolioLabel: e.target.value })}
+                    placeholder="Contoh: Lihat Kumpulan Portofolio"
+                    className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-stone mb-1">URL Portofolio</label>
+                <input
+                  type="url"
+                  value={settings.contactPage?.portfolioUrl || ''}
+                  onChange={(e) => updateContactPage({ portfolioUrl: e.target.value })}
+                  placeholder="https://behance.net/... atau Google Drive Portofolio"
+                  className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-stone mb-1">Bio / Syarat &amp; Ketentuan Order</label>
+                <textarea
+                  rows={3}
+                  value={settings.contactPage?.bio || ''}
+                  onChange={(e) => updateContactPage({ bio: e.target.value })}
+                  className="w-full px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="block text-xs font-medium text-stone">
+                  Foto / Artwork Sisi Kanan Halaman Kontak
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <input
+                    type="url"
+                    value={settings.contactPage?.coverImage || ''}
+                    onChange={(e) => updateContactPage({ coverImage: e.target.value })}
+                    placeholder="Paste URL foto / artwork..."
+                    className="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-rule bg-paper text-sm"
+                  />
+                  <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-parchment border border-rule text-xs font-medium cursor-pointer hover:bg-rule/40">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Upload Foto</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const url = await fileToDataUrl(file);
+                        updateContactPage({ coverImage: url });
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
 
             {/* Social Media */}
@@ -1011,7 +1126,6 @@ export function AdminClient({
                       next[idx] = { ...soc, platform: e.target.value };
                       setSettings({ ...settings, socialLinks: next });
                     }}
-                    placeholder="Platform"
                     className="sm:col-span-3 px-3 py-2 rounded-xl border border-rule bg-paper text-xs"
                   />
                   <input
@@ -1022,7 +1136,6 @@ export function AdminClient({
                       next[idx] = { ...soc, label: e.target.value };
                       setSettings({ ...settings, socialLinks: next });
                     }}
-                    placeholder="Label (@username)"
                     className="sm:col-span-3 px-3 py-2 rounded-xl border border-rule bg-paper text-xs"
                   />
                   <input
@@ -1033,7 +1146,6 @@ export function AdminClient({
                       next[idx] = { ...soc, url: e.target.value };
                       setSettings({ ...settings, socialLinks: next });
                     }}
-                    placeholder="https://..."
                     className="sm:col-span-5 px-3 py-2 rounded-xl border border-rule bg-paper text-xs"
                   />
                   <button
@@ -1057,10 +1169,6 @@ export function AdminClient({
               <h2 className="font-serif text-2xl font-bold text-ink">
                 Integrasi Google Drive Seller (Folder Per Invoice)
               </h2>
-              <p className="text-sm text-stone">
-                Saat buyer mengirim bukti pembayaran &amp; foto referensi, sistem otomatis membuat 1 folder khusus per invoice di dalam folder utama Drive seller.
-              </p>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-stone mb-1">
@@ -1088,14 +1196,6 @@ export function AdminClient({
                   />
                 </div>
               </div>
-
-              <div className="p-4 rounded-xl bg-white border border-rule text-xs text-stone space-y-1.5">
-                <p className="font-semibold text-ink">Panduan Serah Terima ke Pemilik Baru:</p>
-                <p>1. Buka <code>script.google.com</code> di akun Google pemilik baru → New Project.</p>
-                <p>2. Paste isi file <code>google-apps-script/Code.gs</code> dari repository ini.</p>
-                <p>3. Klik Deploy → New deployment → Web app → Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>.</p>
-                <p>4. Tempel Web App URL ke kolom di atas lalu klik Simpan.</p>
-              </div>
             </div>
 
             <div className="flex justify-end">
@@ -1111,7 +1211,7 @@ export function AdminClient({
           </div>
         )}
 
-        {/* TAB 5: ORDER HISTORY */}
+        {/* TAB 5: ORDERS */}
         {tab === 'orders' && (
           <div className="space-y-4">
             <h2 className="font-serif text-3xl font-bold text-ink">Riwayat Order Masuk</h2>

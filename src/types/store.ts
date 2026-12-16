@@ -46,6 +46,14 @@ export interface ChatAdminChannel {
   prefillInvoice: boolean;
 }
 
+export interface ContactPageSettings {
+  title: string;
+  bio: string;
+  portfolioUrl?: string;
+  portfolioLabel?: string;
+  coverImage?: string;
+}
+
 export interface StoreSettings {
   storeName: string;
   tagline: string;
@@ -56,6 +64,7 @@ export interface StoreSettings {
   driveMainFolderName: string;
   socialLinks: SocialLink[];
   chatChannels: ChatAdminChannel[];
+  contactPage?: ContactPageSettings;
 }
 
 export interface StoreDatabase {

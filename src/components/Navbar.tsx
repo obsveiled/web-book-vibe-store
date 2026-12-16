@@ -16,7 +16,6 @@ export function Navbar({ storeName = 'Atelier Halaman' }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-rule">
-      {/* Scroll-linked gilded reading ribbon */}
       <motion.div
         style={{ scaleX }}
         className="h-[3px] bg-gradient-to-r from-oxblood via-brass to-oxblood origin-left"
@@ -44,16 +43,16 @@ export function Navbar({ storeName = 'Atelier Halaman' }: NavbarProps) {
             Pricelist
           </Link>
           <Link
-            href="/#payment"
+            href="/payment"
             className="px-4 py-2 text-sm font-medium text-stone hover:text-oxblood rounded-full hover:bg-parchment transition-colors"
           >
             Payment
           </Link>
           <Link
-            href="/#social"
+            href="/contact"
             className="px-4 py-2 text-sm font-medium text-stone hover:text-oxblood rounded-full hover:bg-parchment transition-colors"
           >
-            Social Media
+            Kontak &amp; Portofolio
           </Link>
         </nav>
 
@@ -93,12 +92,12 @@ export function Navbar({ storeName = 'Atelier Halaman' }: NavbarProps) {
           Pricelist
         </Link>
         <span aria-hidden="true" className="text-rule">•</span>
-        <Link href="/#payment" className="hover:text-oxblood py-1">
+        <Link href="/payment" className="hover:text-oxblood py-1">
           Payment
         </Link>
         <span aria-hidden="true" className="text-rule">•</span>
-        <Link href="/#social" className="hover:text-oxblood py-1">
-          Social Media
+        <Link href="/contact" className="hover:text-oxblood py-1">
+          Kontak &amp; Portofolio
         </Link>
       </nav>
     </header>

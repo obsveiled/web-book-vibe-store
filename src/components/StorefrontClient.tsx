@@ -6,10 +6,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
   BookOpen,
-  Check,
-  Copy,
   CreditCard,
-  ExternalLink,
   Search,
   ShoppingBag,
   Sparkles,
@@ -29,12 +26,10 @@ interface StorefrontClientProps {
 export function StorefrontClient({
   settings,
   products,
-  paymentMethods,
 }: StorefrontClientProps) {
   const { addToCart } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -61,16 +56,6 @@ export function StorefrontClient({
       return matchesCat && matchesQuery;
     });
   }, [products, selectedCategory, searchQuery]);
-
-  const handleCopy = async (id: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 1800);
-    } catch {
-      // ignore clipboard errors
-    }
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -129,24 +114,24 @@ export function StorefrontClient({
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                   <span>Lihat Pricelist</span>
                 </a>
-                <a
-                  href="#payment"
+                <Link
+                  href="/payment"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-paper border border-rule text-ink font-medium text-sm hover:border-oxblood hover:text-oxblood transition-colors"
                 >
                   <CreditCard className="w-4 h-4" aria-hidden="true" />
                   <span>Payment Method</span>
-                </a>
-                <a
-                  href="#social"
+                </Link>
+                <Link
+                  href="/contact"
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-transparent border border-rule text-stone font-medium text-sm hover:text-ink hover:bg-paper transition-colors"
                 >
-                  <span>Social Media</span>
+                  <span>Kontak &amp; Portofolio</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                </Link>
               </motion.div>
             </div>
 
-            {/* Editorial Book Visual Card */}
+            {/* Editorial Book Visual Card (Editable via Admin bannerImage) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96, rotate: -1 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -347,108 +332,25 @@ export function StorefrontClient({
             </div>
           )}
         </section>
-
-        {/* PAYMENT SECTION */}
-        <section id="payment" className="border-t border-rule bg-parchment/60 py-16 sm:py-24">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-2xl mb-12"
-            >
-              <p className="text-xs uppercase tracking-[0.2em] text-oxblood font-semibold mb-2">
-                Metode Pembayaran Resmi
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-ink mb-3">
-                Payment Section
-              </h2>
-              <p className="text-sm sm:text-base text-stone leading-relaxed">
-                Pilih metode pembayaran yang tersedia di bawah ini saat melakukan checkout, lalu unggah bukti transfer Anda.
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {paymentMethods.map((method, idx) => (
-                <motion.div
-                  key={method.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: Math.min(idx * 0.08, 0.3) }}
-                  className="rounded-2xl bg-white border border-rule p-6 flex flex-col justify-between shadow-sm"
-                >
-                  <div>
-                    {method.image && (
-                      <div className="mb-5 rounded-xl overflow-hidden border border-rule bg-paper aspect-square max-h-56 mx-auto flex items-center justify-center p-3">
-                        <img
-                          src={method.image}
-                          alt={method.title}
-                          className="max-h-full max-w-full object-contain"
-                        />
-                      </div>
-                    )}
-                    <h3 className="font-serif text-2xl font-semibold text-ink mb-2">
-                      {method.title}
-                    </h3>
-                    <p className="text-sm text-stone leading-relaxed whitespace-pre-line">
-                      {method.description}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(method.id, `${method.title}\n${method.description}`)}
-                    className="mt-5 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full border border-rule text-xs font-medium text-ink hover:bg-parchment transition-colors min-h-[40px]"
-                  >
-                    {copiedId === method.id ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-700" />
-                        <span>Tersalin!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Salin Detail Payment</span>
-                      </>
-                    )}
-                  </button>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
 
-      {/* SOCIAL MEDIA & FOOTER */}
-      <footer id="social" className="border-t border-rule bg-ink text-paper py-14">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-10">
-          <div className="max-w-md space-y-3">
-            <h2 className="font-serif text-3xl font-semibold">{settings.storeName}</h2>
-            <p className="text-sm text-paper/75 leading-relaxed">{settings.tagline}</p>
+      {/* COMPACT FOOTER */}
+      <footer className="border-t border-rule bg-ink text-paper py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <h2 className="font-serif text-2xl font-semibold">{settings.storeName}</h2>
+            <p className="text-xs text-paper/70">{settings.tagline}</p>
           </div>
-
-          <div className="space-y-4">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-brass font-semibold">
-              Social Media &amp; Kanal Resmi
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {settings.socialLinks.map((soc) => (
-                <a
-                  key={soc.id}
-                  href={soc.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-paper/20 text-sm text-paper hover:bg-paper hover:text-ink transition-colors"
-                >
-                  <span>
-                    {soc.platform}: {soc.label}
-                  </span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <Link href="/#pricelist" className="px-4 py-2 rounded-full border border-paper/20 hover:bg-paper hover:text-ink transition-colors">
+              Pricelist
+            </Link>
+            <Link href="/payment" className="px-4 py-2 rounded-full border border-paper/20 hover:bg-paper hover:text-ink transition-colors">
+              Payment Method
+            </Link>
+            <Link href="/contact" className="px-4 py-2 rounded-full border border-paper/20 hover:bg-paper hover:text-ink transition-colors">
+              Kontak &amp; Portofolio
+            </Link>
           </div>
         </div>
       </footer>
