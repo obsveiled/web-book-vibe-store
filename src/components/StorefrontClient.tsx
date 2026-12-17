@@ -264,7 +264,7 @@ export function StorefrontClient({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7">
               {filteredProducts.map((product, index) => (
                 <motion.article
                   key={product.id}
@@ -272,9 +272,9 @@ export function StorefrontClient({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3) }}
-                  className="group relative rounded-2xl notebook-card-grid border border-rule overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 hover:border-brass/70 transition-all duration-300"
+                  className="group relative rounded-xl sm:rounded-2xl notebook-card-grid border border-rule overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 hover:border-brass/70 transition-all duration-300"
                 >
-                  <Link href={`/product/${product.id}`} className="block relative aspect-[4/3] overflow-hidden bg-parchment">
+                  <Link href={`/product/${product.id}`} className="block relative aspect-square sm:aspect-[4/3] overflow-hidden bg-parchment">
                     {product.images.length > 0 ? (
                       <img
                         src={product.images[0]}
@@ -289,38 +289,43 @@ export function StorefrontClient({
                       />
                     )}
                     {product.images.length > 1 && (
-                      <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-ink/80 text-paper text-[11px] font-medium backdrop-blur-sm">
+                      <span className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-ink/80 text-paper text-[10px] sm:text-[11px] font-medium backdrop-blur-sm">
                         {product.images.length} Foto
                       </span>
                     )}
                   </Link>
 
-                  <div className="p-4 sm:p-6 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-parchment border border-rule text-[11px] uppercase tracking-[0.14em] font-semibold text-oxblood">
+                  <div className="p-3 sm:p-6 flex-1 flex flex-col">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 mb-1.5 sm:mb-2">
+                      <span className="self-start max-w-full truncate px-2 py-0.5 sm:px-2.5 rounded-md bg-parchment border border-rule text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] font-semibold text-oxblood">
                         {product.category}
                       </span>
-                      <span className="font-serif text-lg font-bold text-ink">
+                      <span className="hidden sm:inline font-serif text-lg font-bold text-ink">
                         {formatIDR(product.price)}
                       </span>
                     </div>
 
                     <Link href={`/product/${product.id}`} className="group-hover:text-oxblood transition-colors">
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-1.5 sm:mb-2">
+                      <h3 className="font-serif text-[15px] sm:text-2xl font-semibold text-ink leading-snug line-clamp-2 mb-1 sm:mb-2">
                         {product.name}
                       </h3>
                     </Link>
 
-                    <p className="text-sm text-stone leading-relaxed line-clamp-3 mb-6 flex-1">
+                    <p className="sm:hidden font-serif text-sm font-bold text-oxblood mb-2.5">
+                      {formatIDR(product.price)}
+                    </p>
+
+                    <p className="hidden sm:block text-sm text-stone leading-relaxed line-clamp-3 mb-6 flex-1">
                       {product.description}
                     </p>
 
-                    <div className="flex items-center gap-2.5 pt-4 border-t border-rule/80">
+                    <div className="mt-auto flex items-center gap-1.5 sm:gap-2.5 pt-2.5 sm:pt-4 border-t border-rule/80">
                       <Link
                         href={`/product/${product.id}`}
-                        className="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-full border border-rule bg-white text-sm font-medium text-ink hover:bg-parchment transition-colors min-h-[42px]"
+                        className="flex-1 inline-flex items-center justify-center py-2 px-2 sm:py-2.5 sm:px-4 rounded-full border border-rule bg-white text-[11px] sm:text-sm font-medium text-ink hover:bg-parchment transition-colors min-h-[34px] sm:min-h-[42px]"
                       >
-                        Detail &amp; Galeri
+                        <span className="sm:hidden">Detail</span>
+                        <span className="hidden sm:inline">Detail &amp; Galeri</span>
                       </Link>
                       <button
                         type="button"
@@ -334,11 +339,12 @@ export function StorefrontClient({
                             quantity: 1,
                           })
                         }
-                        className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full bg-oxblood text-paper text-sm font-medium hover:bg-ink transition-colors min-h-[42px]"
+                        className="inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-full bg-oxblood text-paper text-[11px] sm:text-sm font-medium hover:bg-ink transition-colors min-h-[34px] sm:min-h-[42px] shrink-0"
                         aria-label={`Tambah ${product.name} ke keranjang`}
                       >
-                        <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-                        <span>+ Cart</span>
+                        <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                        <span className="sm:hidden">+</span>
+                        <span className="hidden sm:inline">+ Cart</span>
                       </button>
                     </div>
                   </div>
