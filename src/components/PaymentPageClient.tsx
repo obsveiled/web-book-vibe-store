@@ -29,7 +29,7 @@ export function PaymentPageClient({ settings, paymentMethods }: PaymentPageClien
     <div className="min-h-screen flex flex-col">
       <Navbar storeName={settings.storeName} />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-6 py-8 sm:py-16">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm font-medium text-stone hover:text-oxblood mb-8 transition-colors"
@@ -42,13 +42,13 @@ export function PaymentPageClient({ settings, paymentMethods }: PaymentPageClien
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-2xl mb-12"
+          className="max-w-2xl mb-8 sm:mb-12"
         >
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-oxblood font-semibold mb-2">
             <CreditCard className="w-4 h-4" aria-hidden="true" />
             <span>Metode Pembayaran Resmi</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink mb-3">
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink mb-2.5 sm:mb-3">
             Payment Method
           </h1>
           <p className="text-sm sm:text-base text-stone leading-relaxed">
@@ -63,7 +63,7 @@ export function PaymentPageClient({ settings, paymentMethods }: PaymentPageClien
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.3) }}
-              className="rounded-2xl bg-white border border-rule p-6 flex flex-col justify-between shadow-sm"
+              className="rounded-2xl bg-white border border-rule p-5 sm:p-6 flex flex-col justify-between shadow-sm"
             >
               <div>
                 {method.image && (

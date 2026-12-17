@@ -69,7 +69,7 @@ export function StorefrontClient({
         >
           <motion.div
             style={{ y: bannerY, opacity: bannerOpacity }}
-            className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+            className="max-w-6xl mx-auto px-5 sm:px-6 py-10 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center"
           >
             <div className="lg:col-span-7 space-y-6">
               <motion.div
@@ -86,7 +86,7 @@ export function StorefrontClient({
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.08 }}
-                className="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.08]"
+                className="font-serif text-3xl sm:text-6xl font-bold tracking-tight text-ink leading-[1.1]"
               >
                 {settings.storeName}
               </motion.h1>
@@ -105,7 +105,7 @@ export function StorefrontClient({
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-3 pt-2"
+                className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2"
               >
                 <a
                   href="#pricelist"
@@ -138,14 +138,14 @@ export function StorefrontClient({
               transition={{ duration: 0.8, delay: 0.15 }}
               className="lg:col-span-5"
             >
-              <div className="relative mx-auto max-w-sm">
+              <div className="relative mx-auto max-w-[260px] sm:max-w-sm">
                 {/* Washi tape top accent */}
                 <div
                   className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 -rotate-2 z-20 rounded-sm shadow-xs"
                   aria-hidden="true"
                 />
                 <div className="absolute -inset-3 rounded-2xl bg-brass/15 rotate-2 border border-brass/30" />
-                <div className="relative rounded-2xl overflow-hidden notebook-card-grid border border-rule shadow-xl aspect-[4/5] flex flex-col justify-between p-7">
+                <div className="relative rounded-2xl overflow-hidden notebook-card-grid border border-rule shadow-xl aspect-[4/5] flex flex-col justify-between p-5 sm:p-7">
                   {settings.bannerImage ? (
                     <img
                       src={settings.bannerImage}
@@ -191,7 +191,7 @@ export function StorefrontClient({
         </section>
 
         {/* PRICELIST SECTION */}
-        <section id="pricelist" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <section id="pricelist" className="max-w-6xl mx-auto px-5 sm:px-6 py-12 sm:py-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -230,7 +230,7 @@ export function StorefrontClient({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-wrap gap-2 mb-10"
+            className="flex items-center gap-2 mb-8 sm:mb-10 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible"
             role="tablist"
             aria-label="Filter kategori produk"
           >
@@ -243,7 +243,7 @@ export function StorefrontClient({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all min-h-[40px] ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all min-h-[38px] sm:min-h-[40px] ${
                     active
                       ? 'bg-ink text-paper shadow-sm'
                       : 'bg-parchment text-stone hover:text-ink border border-rule'
@@ -264,7 +264,7 @@ export function StorefrontClient({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
               {filteredProducts.map((product, index) => (
                 <motion.article
                   key={product.id}
@@ -295,7 +295,7 @@ export function StorefrontClient({
                     )}
                   </Link>
 
-                  <div className="p-6 flex-1 flex flex-col">
+                  <div className="p-4 sm:p-6 flex-1 flex flex-col">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="px-2.5 py-0.5 rounded-md bg-parchment border border-rule text-[11px] uppercase tracking-[0.14em] font-semibold text-oxblood">
                         {product.category}
@@ -306,7 +306,7 @@ export function StorefrontClient({
                     </div>
 
                     <Link href={`/product/${product.id}`} className="group-hover:text-oxblood transition-colors">
-                      <h3 className="font-serif text-2xl font-semibold text-ink leading-snug mb-2">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-1.5 sm:mb-2">
                         {product.name}
                       </h3>
                     </Link>

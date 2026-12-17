@@ -22,15 +22,15 @@ export function Navbar({ storeName = 'Atelier Halaman' }: NavbarProps) {
         aria-hidden="true"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
         <Link
           href="/"
           className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-oxblood rounded-md px-1 py-1"
         >
-          <span className="w-9 h-9 rounded-lg bg-oxblood text-paper flex items-center justify-center shadow-sm group-hover:bg-ink transition-colors">
+          <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-oxblood text-paper flex items-center justify-center shadow-sm group-hover:bg-ink transition-colors">
             <BookMarked className="w-4 h-4" aria-hidden="true" />
           </span>
-          <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+          <span className="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-ink truncate max-w-[165px] sm:max-w-none">
             {storeName}
           </span>
         </Link>
@@ -86,7 +86,7 @@ export function Navbar({ storeName = 'Atelier Halaman' }: NavbarProps) {
       {/* Mobile quick nav */}
       <nav
         aria-label="Navigasi mobile"
-        className="md:hidden flex items-center justify-center gap-4 px-4 py-2 border-t border-rule/70 text-xs font-medium text-stone"
+        className="md:hidden flex items-center justify-center gap-3.5 px-4 py-1.5 border-t border-rule/70 text-[11px] font-medium text-stone bg-paper/95"
       >
         <Link href="/#pricelist" className="hover:text-oxblood py-1">
           Pricelist

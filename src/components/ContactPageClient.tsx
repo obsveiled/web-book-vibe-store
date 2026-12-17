@@ -31,7 +31,7 @@ export function ContactPageClient({ settings }: ContactPageClientProps) {
     <div className="min-h-screen flex flex-col">
       <Navbar storeName={settings.storeName} />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-6 py-8 sm:py-16">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm font-medium text-stone hover:text-oxblood mb-8 transition-colors"
@@ -45,17 +45,17 @@ export function ContactPageClient({ settings }: ContactPageClientProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="rounded-3xl overflow-hidden border border-rule bg-ink text-paper shadow-2xl grid grid-cols-1 lg:grid-cols-12"
+          className="rounded-2xl sm:rounded-3xl overflow-hidden border border-rule bg-ink text-paper shadow-2xl grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Left Panel: Title, Bio/Terms, Portfolio, Icon Grid */}
-          <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-paper/15">
+          <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 sm:gap-8 border-b lg:border-b-0 lg:border-r border-paper/15">
             <div className="space-y-5">
               <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brass font-semibold">
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
                 <span>Kontak Order &amp; Portofolio</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-wide text-paper leading-tight">
+              <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-paper leading-tight">
                 {cp.title || settings.storeName}
               </h1>
 
@@ -126,7 +126,7 @@ export function ContactPageClient({ settings }: ContactPageClientProps) {
           </div>
 
           {/* Right Panel: Featured Artwork / Editorial Cover */}
-          <div className="lg:col-span-6 relative min-h-[340px] lg:min-h-[540px] bg-parchment/10 flex items-center justify-center overflow-hidden">
+          <div className="lg:col-span-6 relative aspect-[4/3] sm:aspect-auto sm:min-h-[340px] lg:min-h-[540px] bg-parchment/10 flex items-center justify-center overflow-hidden">
             {cp.coverImage ? (
               <img
                 src={cp.coverImage}
